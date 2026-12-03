@@ -1,13 +1,14 @@
-import { Component, inject, input, output, signal } from '@angular/core';
+import { Component, computed, inject, input, output, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { WorkspaceStore, ActionStatus } from '../../../../core/services/workspace-store';
 import { Checkbox } from '../../atoms/checkbox/checkbox';
 import { Badge } from '../../atoms/badge/badge';
+import { Modal } from '../../organisms/modal/modal';
 
 @Component({
   selector: 'app-action-item-row',
   standalone: true,
-  imports: [Checkbox, Badge, FormsModule],
+  imports: [Checkbox, Badge, FormsModule, Modal],
   templateUrl: './action-item-row.html',
   styleUrl: './action-item-row.scss',
 })
@@ -24,6 +25,18 @@ export class ActionItemRow {
   saved = output<void>();
   cancelled = output<void>();
   readonly store = inject(WorkspaceStore);
+  /** Shows the real status. "Overdue" is not stored: it means not done and the due date has passed. */
+  readonly badge = computed<{ label: string; variant: 'success' | 'danger' | 'info' | 'neutral' }>(
+    () => {
+      const status = this.completed() ? 'done' : this.status();
+      if (status === 'done') return { label: 'Done', variant: 'success' };
+      if (this.store.isOverdue({ status, dueDate: this.dueDate(), description: '', owner: null }))
+        return { label: 'Overdue', variant: 'danger' };
+      return status === 'in progress'
+        ? { label: 'In progress', variant: 'info' }
+        : { label: 'To do', variant: 'neutral' };
+    },
+  );
   editing = signal(false);
   confirmingDelete = signal(false);
   descriptionDraft = '';

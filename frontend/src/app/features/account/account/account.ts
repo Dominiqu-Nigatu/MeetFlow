@@ -1,9 +1,9 @@
 import { Component, inject, signal } from '@angular/core';
 import { Router } from '@angular/router';
+import { AuthService } from '../../../core/services/auth';
+import { apiMessage } from '../../../core/api';
 import { Input } from '../../../shared/components/atoms/input/input';
 import { Button } from '../../../shared/components/atoms/button/button';
-
-export const ACCOUNT_DELETED_KEY = 'meetflow.account.deletedAt';
 
 @Component({
   selector: 'app-account',
@@ -14,6 +14,8 @@ export const ACCOUNT_DELETED_KEY = 'meetflow.account.deletedAt';
 })
 export class Account {
   private readonly router = inject(Router);
+  private readonly auth = inject(AuthService);
+  password = signal('');
   confirming = signal(false);
   confirmation = signal('');
   submitted = signal(false);
@@ -30,6 +32,7 @@ export class Account {
 
   beginDeletion(): void {
     this.confirmation.set('');
+    this.password.set('');
     this.submitted.set(false);
     this.touched.set(false);
     this.errorMessage.set('');
@@ -49,17 +52,17 @@ export class Account {
     if (this.deleting() || !this.confirming() || this.deletedAt()) return;
     this.submitted.set(true);
     if (this.confirmationError()) return;
+    if (!this.password()) {
+      this.errorMessage.set('Enter your password to confirm.');
+      return;
+    }
     this.deleting.set(true);
     this.errorMessage.set('');
     try {
-      const timestamp = new Date().toISOString();
-      // This tombstone is the entire local-only operation. Meeting data is untouched.
-      localStorage.setItem(ACCOUNT_DELETED_KEY, timestamp);
-      this.deletedAt.set(timestamp);
-    } catch {
-      this.errorMessage.set(
-        'Could not mark the local account deleted. Nothing was changed. Please try again.',
-      );
+      await this.auth.deleteAccount(this.password()); // server soft-deletes and we are signed out
+      this.deletedAt.set(new Date().toISOString());
+    } catch (e) {
+      this.errorMessage.set(apiMessage(e, 'Could not delete the account. Nothing was changed.'));
       this.deleting.set(false);
       return;
     }
@@ -74,14 +77,14 @@ export class Account {
   private async navigateToLogin(): Promise<void> {
     this.deleting.set(true);
     try {
-      if (!(await this.router.navigate(['/login'], { state: { localAccountDeleted: true } }))) {
+      if (!(await this.router.navigate(['/login'], { state: { accountDeleted: true } }))) {
         this.errorMessage.set(
-          'Local account marked deleted, but sign in could not open. Please try again.',
+          'Account deleted, but sign in could not open. Please try again.',
         );
       }
     } catch {
       this.errorMessage.set(
-        'Local account marked deleted, but sign in could not open. Please try again.',
+        'Account deleted, but sign in could not open. Please try again.',
       );
     } finally {
       this.deleting.set(false);

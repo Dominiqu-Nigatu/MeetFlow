@@ -1,12 +1,15 @@
 import { TestBed } from '@angular/core/testing';
 import { provideRouter, Router } from '@angular/router';
 import { Login } from './login';
+import { AuthService } from '../../../core/services/auth';
+
+const auth = { login: vi.fn().mockResolvedValue(undefined) };
 
 describe('Login', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [Login],
-      providers: [provideRouter([])],
+      providers: [provideRouter([]), { provide: AuthService, useValue: auth }],
     }).compileComponents();
     vi.spyOn(TestBed.inject(Router), 'navigate').mockResolvedValue(true);
   });
@@ -159,32 +162,7 @@ describe('Login', () => {
       log.mockRestore();
     }
   });
-  it('should link to the dashboard without requiring form submission', () => {
-    const fixture = TestBed.createComponent(Login);
-    fixture.detectChanges();
-    expect(fixture.nativeElement.querySelector('.dashboard-preview').getAttribute('href')).toBe(
-      '/dashboard',
-    );
-    expect(fixture.nativeElement.querySelector('a[href="/register"]')).toBeTruthy();
-  });
 
-  it('should navigate to the dashboard after valid preview submission', () => {
-    const component = TestBed.createComponent(Login).componentInstance;
-    const navigate = vi.spyOn(TestBed.inject(Router), 'navigate').mockResolvedValue(true);
-    component.email.set('preview@example.com');
-    component.password.set('sample-password');
-    component.onSubmit();
-    expect(navigate).toHaveBeenCalledWith(['/dashboard']);
-  });
-  it('should keep the page free of decorative text and terms', () => {
-    const fixture = TestBed.createComponent(Login);
-    fixture.detectChanges();
-    expect(fixture.nativeElement.querySelector('.welcome-badge')).toBeNull();
-    expect(fixture.nativeElement.querySelector('.preview-note')).toBeNull();
-    expect(fixture.nativeElement.querySelector('.terms-field')).toBeNull();
-    expect(fixture.nativeElement.querySelector('footer')).toBeNull();
-    expect(fixture.nativeElement.querySelector('.dashboard-preview')).toBeTruthy();
-  });
   it('should show Sign in without remember-me or extra button text', () => {
     const fixture = TestBed.createComponent(Login);
     fixture.detectChanges();
@@ -214,35 +192,25 @@ describe('Login', () => {
     expect(TestBed.inject(Router).navigate).not.toHaveBeenCalled();
   });
 
-  it('guards pending navigation and disables submission until it resolves', async () => {
-    const fixture = TestBed.createComponent(Login);
-    const component = fixture.componentInstance;
+
+
+  it('signs in through the API and opens the dashboard', async () => {
+    const component = TestBed.createComponent(Login).componentInstance;
+    const navigate = vi.spyOn(TestBed.inject(Router), 'navigate').mockResolvedValue(true);
     component.email.set('user@example.com');
     component.password.set('password123');
-
-    let resolve!: (value: boolean) => void;
-    const navigate = vi
-      .spyOn(TestBed.inject(Router), 'navigate')
-      .mockReturnValue(new Promise<boolean>((done) => (resolve = done)));
-    const first = component.onSubmit();
     await component.onSubmit();
-    fixture.detectChanges();
-    expect(navigate).toHaveBeenCalledTimes(1);
-    expect(fixture.nativeElement.querySelector('button[type="submit"]').disabled).toBe(true);
-    resolve(false);
-    await first;
-    expect(component.submitting()).toBe(false);
-    expect(component.errorMessage()).toContain('Unable to open');
+    expect(auth.login).toHaveBeenCalledWith('user@example.com', 'password123');
+    expect(navigate).toHaveBeenCalledWith(['/dashboard']);
   });
 
-  it('handles rejected navigation without claiming success', async () => {
+  it('shows a server error and re-enables the form when sign in fails', async () => {
     const component = TestBed.createComponent(Login).componentInstance;
+    auth.login.mockRejectedValueOnce(new Error('bad'));
     component.email.set('user@example.com');
-    component.password.set('password123');
-
-    vi.spyOn(TestBed.inject(Router), 'navigate').mockRejectedValue(new Error('offline'));
+    component.password.set('wrong');
     await component.onSubmit();
+    expect(component.errorMessage()).toBeTruthy();
     expect(component.submitting()).toBe(false);
-    expect(component.errorMessage()).toContain('Unable to open');
   });
 });

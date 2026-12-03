@@ -4,11 +4,8 @@
       <h1>Sign in to <span>MeetFlow</span></h1>
     </div>
 
-    @if (localAccountDeleted) {
-      <p role="status">
-        Local workspace account marked deleted. Meetings are unchanged. No server account was
-        deleted.
-      </p>
+    @if (accountDeleted) {
+      <p role="status">Your account was deleted.</p>
     }
     <form novalidate class="login-form" (submit)="$event.preventDefault(); onSubmit()">
       <app-input
@@ -72,6 +69,5 @@
       </p>
     </div>
 
-    <a class="dashboard-preview" routerLink="/dashboard">Go to dashboard</a>
   </div>
 </app-auth-layout>

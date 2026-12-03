@@ -2,9 +2,7 @@
   <h1 id="account-title">Account</h1>
   <h2>Delete account</h2>
   @if (deletedAt()) {
-    <p role="status">
-      Local workspace account marked deleted. Meetings are unchanged. No server account was deleted.
-    </p>
+    <p role="status">Your account was deleted.</p>
     <app-button
       label="Return to sign in"
       [disabled]="deleting()"
@@ -12,10 +10,7 @@
       (click)="returnToLogin()"
     />
   } @else {
-    <p>
-      This only marks the account deleted in this browser. Meetings stay saved; no server account is
-      deleted.
-    </p>
+    <p>Deleting your account signs you out and you will no longer be able to log in.</p>
     @if (!confirming()) {
       <app-button label="Delete account" variant="outline" (click)="beginDeletion()" />
     } @else {
@@ -33,6 +28,15 @@
           [error]="confirmationError()"
           (focusout)="touched.set(true)"
           (valueChange)="confirmation.set($event)"
+        />
+        <app-input
+          id="delete-password"
+          label="Your password"
+          type="password"
+          [value]="password()"
+          [required]="true"
+          [disabled]="deleting()"
+          (valueChange)="password.set($event)"
         />
         <div class="account__actions">
           <app-button

@@ -42,6 +42,7 @@
   padding: 16px;
 }
 input,
+textarea,
 select,
 button {
   font: inherit;
@@ -56,6 +57,11 @@ button {
   gap: 8px;
   flex-wrap: wrap;
   margin-top: 8px;
+}
+textarea {
+  min-height: 120px;
+  resize: vertical;
+  line-height: 1.5;
 }
 button {
   cursor: pointer;

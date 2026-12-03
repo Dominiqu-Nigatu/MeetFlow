@@ -6,8 +6,8 @@
   @if (store.storageError()) {
     <p role="alert">{{ store.storageError() }}</p>
   }
-  @if (store.local.loadError()) {
-    <p role="alert">{{ store.local.loadError() }}</p>
+  @if (store.loadError()) {
+    <p role="alert">{{ store.loadError() }}</p>
   }
   <section class="overview-grid" aria-label="Task totals">
     <article class="overview-card">
@@ -23,30 +23,32 @@
       <div class="overview-value">{{ completedCount() }}</div>
     </article>
   </section>
-  @if (addOpen()) {
-    <section class="tasks-card">
-      <div class="toolbar">
+  <!-- Step 1: pick the meeting in a modal. Step 2: the add form opens in its own modal. -->
+  @if (addOpen() && !meetingId) {
+    <app-modal title="Add action item" (closed)="closeAdd()">
+      <div class="meeting-picker">
         <label for="new-action-meeting">Meeting</label
         ><select id="new-action-meeting" [(ngModel)]="meetingId">
           <option value="">Choose meeting</option>
           @for (meeting of store.meetings(); track meeting.id) {
-            <option [value]="meeting.id">
-              {{ meeting.title }}{{ meeting.sample ? ' (Sample)' : '' }}
-            </option>
+            <option [value]="meeting.id">{{ meeting.title }}</option>
           }
         </select>
       </div>
-      @if (meetingId) {
-        <app-action-item-row
-          id="new-action"
-          description=""
-          [meetingId]="meetingId"
-          [creating]="true"
-          (saved)="addOpen.set(false)"
-          (cancelled)="addOpen.set(false)"
-        />
+      @if (!store.meetings().length) {
+        <p class="meeting-picker__empty">Create a meeting first, then add action items to it.</p>
       }
-    </section>
+    </app-modal>
+  }
+  @if (addOpen() && meetingId) {
+    <app-action-item-row
+      id="new-action"
+      description=""
+      [meetingId]="meetingId"
+      [creating]="true"
+      (saved)="closeAdd()"
+      (cancelled)="closeAdd()"
+    />
   }
   <section class="tasks-card">
     <div class="tasks-header"><h2>All tasks</h2></div>
@@ -63,6 +65,7 @@
             <option value="todo">To do</option>
             <option value="in progress">In progress</option>
             <option value="done">Done</option>
+            <option value="overdue">Overdue</option>
           </select></label
         >
         <label
@@ -78,14 +81,6 @@
               <option [value]="owner">{{ owner }}</option>
             }
           </select></label
-        >
-        <label
-          ><input
-            type="checkbox"
-            [ngModel]="overdueOnly()"
-            (ngModelChange)="overdueOnly.set($event)"
-          />
-          Overdue only</label
         >
         <button type="button" (click)="clearSearch()">Reset filters</button>
       </div>

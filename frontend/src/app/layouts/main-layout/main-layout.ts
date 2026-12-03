@@ -4,6 +4,8 @@ import { NavigationEnd, Router, RouterOutlet } from '@angular/router';
 import { filter } from 'rxjs';
 import { ActionSearch } from '../../core/services/action-search';
 import { MeetingSearch } from '../../core/services/meeting-search';
+import { AuthService } from '../../core/services/auth';
+import { WorkspaceStore } from '../../core/services/workspace-store';
 import { Sidebar } from '../../shared/components/organisms/sidebar/sidebar';
 import { Navbar } from '../../shared/components/organisms/navbar/navbar';
 
@@ -17,6 +19,7 @@ import { Navbar } from '../../shared/components/organisms/navbar/navbar';
 export class MainLayout {
   readonly meetingSearch = inject(MeetingSearch);
   readonly actionSearch = inject(ActionSearch);
+  readonly auth = inject(AuthService);
   private readonly router = inject(Router);
   private readonly destroyRef = inject(DestroyRef);
 
@@ -25,6 +28,7 @@ export class MainLayout {
   pageTitle = signal('Dashboard');
 
   constructor(router: Router) {
+    void inject(WorkspaceStore).refresh(); // load this user's data once the layout (login-protected) opens
     this.updatePageTitle(router.url);
     router.events
       .pipe(

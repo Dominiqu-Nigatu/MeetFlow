@@ -1,5 +1,7 @@
 import { Component, inject, signal } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
+import { AuthService } from '../../../core/services/auth';
+import { apiMessage } from '../../../core/api';
 import { AuthLayout } from '../../../layouts/auth-layout/auth-layout';
 import { Input } from '../../../shared/components/atoms/input/input';
 import { Button } from '../../../shared/components/atoms/button/button';
@@ -18,9 +20,10 @@ export interface LoginCredentials {
 })
 export class Login {
   private readonly router = inject(Router);
-  readonly localAccountDeleted = !!(
-    this.router.currentNavigation()?.extras.state?.['localAccountDeleted'] ??
-    window.history.state?.localAccountDeleted
+  private readonly auth = inject(AuthService);
+  readonly accountDeleted = !!(
+    this.router.currentNavigation()?.extras.state?.['accountDeleted'] ??
+    window.history.state?.accountDeleted
   );
   email = signal('');
   password = signal('');
@@ -83,14 +86,12 @@ export class Login {
       return;
     }
 
-    // UI-only flow: no credentials are persisted and no server session is created.
     this.submitting.set(true);
     try {
-      if (!(await this.router.navigate(['/dashboard']))) {
-        this.errorMessage.set('Unable to open the dashboard. Please try again.');
-      }
-    } catch {
-      this.errorMessage.set('Unable to open the dashboard. Please try again.');
+      await this.auth.login(email, password);
+      await this.router.navigate(['/dashboard']);
+    } catch (e) {
+      this.errorMessage.set(apiMessage(e, 'Could not sign in. Please try again.'));
     } finally {
       this.submitting.set(false);
     }

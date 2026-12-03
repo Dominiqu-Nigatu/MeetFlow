@@ -62,7 +62,10 @@
       </div>
     }
     @if (successMessage()) {
-      <p class="upload-success" role="status">{{ successMessage() }}</p>
+      <p class="upload-success" role="status">
+        {{ successMessage() }}
+        <a [routerLink]="['/meetings', savedMeetingId()]">View meeting</a>
+      </p>
     }
     @if (errorMessage()) {
       <p class="upload-error" role="alert">{{ errorMessage() }}</p>

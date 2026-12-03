@@ -1,5 +1,7 @@
 import { Component, inject, signal } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
+import { AuthService } from '../../../core/services/auth';
+import { apiMessage } from '../../../core/api';
 import { AuthLayout } from '../../../layouts/auth-layout/auth-layout';
 import { Input } from '../../../shared/components/atoms/input/input';
 import { Button } from '../../../shared/components/atoms/button/button';
@@ -13,6 +15,7 @@ import { Button } from '../../../shared/components/atoms/button/button';
 })
 export class Register {
   private readonly router = inject(Router);
+  private readonly auth = inject(AuthService);
   fullName = signal('');
   email = signal('');
   password = signal('');
@@ -46,7 +49,9 @@ export class Register {
           ? 'Enter your password.'
           : this.password().length < 8
             ? 'Use at least 8 characters.'
-            : '';
+            : !/[A-Za-z]/.test(this.password()) || !/\d/.test(this.password())
+              ? 'Include a letter and a number.'
+              : '';
       case 'confirmPassword':
         return !this.confirmPassword()
           ? 'Confirm your password.'
@@ -116,14 +121,17 @@ export class Register {
       return;
     }
 
-    // UI-only flow: no credentials are persisted and no server session is created.
+    if (!/[A-Za-z]/.test(password) || !/\d/.test(password)) {
+      this.errorMessage.set('Password must include a letter and a number.');
+      return;
+    }
+
     this.submitting.set(true);
     try {
-      if (!(await this.router.navigate(['/dashboard']))) {
-        this.errorMessage.set('Unable to open the dashboard. Please try again.');
-      }
-    } catch {
-      this.errorMessage.set('Unable to open the dashboard. Please try again.');
+      await this.auth.register(fullName, email, password);
+      await this.router.navigate(['/dashboard']);
+    } catch (e) {
+      this.errorMessage.set(apiMessage(e, 'Could not create your account. Please try again.'));
     } finally {
       this.submitting.set(false);
     }

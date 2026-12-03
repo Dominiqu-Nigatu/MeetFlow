@@ -16,6 +16,7 @@
   <div class="main-content">
     <app-navbar
       [pageTitle]="pageTitle()"
+      [userName]="auth.user()?.name ?? ''"
       [showSearch]="pageTitle() !== 'Account'"
       (profileClicked)="onNavigationSelected({ label: 'Account', path: '/account' }); openAccount()"
       [searchQuery]="pageTitle() === 'Action Items' ? actionSearch.query() : meetingSearch.query()"

@@ -19,22 +19,27 @@
     >
       <h2 id="analysis-heading">AI analysis</h2>
       @if (!analysisState().message) {
-        <p>No AI provider is connected. You can edit notes and tasks manually.</p>
+        <p>
+          Run the analysis to generate a summary, decisions and action items. You can also edit
+          everything manually.
+        </p>
       }
       @if (analysisState().message) {
         <p [attr.role]="analysisState().status === 'error' ? 'alert' : 'status'">
           {{ analysisState().message }}
         </p>
       }
-      <button type="button" [disabled]="analysisState().status === 'loading'" (click)="analyze()">
-        {{
+      <app-button
+        [label]="
           analysisState().status === 'loading'
-            ? 'Analyzing…'
-            : analysisState().status === 'error' || analysisState().status === 'no-result'
+            ? 'Analysing…'
+            : analysisState().status === 'error'
               ? 'Retry analysis'
-              : 'Analyze transcript'
-        }}
-      </button>
+              : 'Analyse transcript'
+        "
+        [loading]="analysisState().status === 'loading'"
+        (click)="analyze()"
+      />
     </section>
     <section aria-labelledby="summary-heading">
       <div class="section-header">
@@ -132,15 +137,24 @@
       }
     </section>
     <section aria-labelledby="transcript-heading">
-      <h2 id="transcript-heading">Original transcript</h2>
-      <pre>{{ meeting.transcript }}</pre>
+      <div class="section-header">
+        <h2 id="transcript-heading">Original transcript</h2>
+        <app-button
+          label="Download transcript (.txt)"
+          variant="outline"
+          (click)="downloadTranscript()"
+        />
+      </div>
+      @if (downloadError()) {
+        <p role="alert">{{ downloadError() }}</p>
+      }
     </section>
-  } @else if (!store.local.loaded() && id().startsWith('local-')) {
-    <p role="status">Loading saved transcript…</p>
+  } @else if (!store.loaded()) {
+    <p role="status">Loading meeting…</p>
   } @else {
     <h1>Meeting not found</h1>
     <p role="alert">
-      {{ store.local.loadError() || 'This meeting does not exist in this browser.' }}
+      {{ store.loadError() || 'This meeting does not exist.' }}
     </p>
   }
 </div>

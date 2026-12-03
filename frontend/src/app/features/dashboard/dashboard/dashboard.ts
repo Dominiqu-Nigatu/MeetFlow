@@ -1,4 +1,5 @@
 import { Component, computed, inject, signal } from '@angular/core';
+import { AuthService } from '../../../core/services/auth';
 import { WorkspaceStore } from '../../../core/services/workspace-store';
 import { RouterLink } from '@angular/router';
 import {
@@ -18,7 +19,8 @@ import {
   styleUrl: './dashboard.scss',
 })
 export class Dashboard {
-  userName = signal('John');
+  readonly auth = inject(AuthService);
+  userName = computed(() => this.auth.user()?.name.split(' ')[0] ?? ''); 
   activeTab = signal<'meetings' | 'actions'>('meetings');
 
   onTabKeydown(event: KeyboardEvent): void {

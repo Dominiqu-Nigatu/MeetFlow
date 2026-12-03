@@ -1,6 +1,5 @@
 import { Component, ElementRef, computed, inject, signal, viewChild } from '@angular/core';
 import { Router } from '@angular/router';
-import { LocalMeetings } from '../../../core/services/local-meetings';
 import { WorkspaceStore } from '../../../core/services/workspace-store';
 import { MeetingSearch } from '../../../core/services/meeting-search';
 import { MeetingCard } from '../../../shared/components/molecules/meeting-card/meeting-card';
@@ -27,7 +26,6 @@ export interface MeetingListItem {
   styleUrl: './meeting-list.scss',
 })
 export class MeetingList {
-  readonly localMeetings = inject(LocalMeetings);
   private readonly router = inject(Router);
   searchQuery = inject(MeetingSearch).query;
   readonly uploadDialog = viewChild.required<ElementRef<HTMLDialogElement>>('uploadDialog');
@@ -92,7 +90,9 @@ export class MeetingList {
 
   onTranscriptSubmitted(_data: MeetingUploadData): void {
     this.searchQuery.set('');
-    this.uploadNotice.set('Transcript saved in this browser. Select your meeting to read it.');
+    this.uploadNotice.set(
+      'Meeting added. AI analysis continues in the background. Select the meeting to view progress.',
+    );
     this.closeUpload();
   }
 }

@@ -15,10 +15,10 @@
   @if (workspace.storageError()) {
     <p role="alert">{{ workspace.storageError() }}</p>
   }
-  @if (localMeetings.loadError()) {
-    <p role="alert">{{ localMeetings.loadError() }}</p>
+  @if (workspace.loadError()) {
+    <p role="alert">{{ workspace.loadError() }}</p>
   }
-  @if (!localMeetings.loaded()) {
+  @if (!workspace.loaded()) {
     <p role="status">Loading saved meetings…</p>
   }
   @if (uploadNotice()) {

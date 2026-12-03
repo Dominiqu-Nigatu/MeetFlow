@@ -2,8 +2,8 @@
   @if (store.storageError()) {
     <p role="alert">{{ store.storageError() }}</p>
   }
-  @if (store.local.loadError()) {
-    <p role="alert">{{ store.local.loadError() }}</p>
+  @if (store.loadError()) {
+    <p role="alert">{{ store.loadError() }}</p>
   }
   <section class="stats-section">
     <app-dashboard-stats [stats]="stats()" />

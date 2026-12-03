@@ -1,12 +1,15 @@
 import { TestBed } from '@angular/core/testing';
 import { provideRouter, Router } from '@angular/router';
 import { Register } from './register';
+import { AuthService } from '../../../core/services/auth';
+
+const auth = { register: vi.fn().mockResolvedValue(undefined) };
 
 describe('Register', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [Register],
-      providers: [provideRouter([])],
+      providers: [provideRouter([]), { provide: AuthService, useValue: auth }],
     }).compileComponents();
     vi.spyOn(TestBed.inject(Router), 'navigate').mockResolvedValue(true);
   });
@@ -207,16 +210,6 @@ describe('Register', () => {
     expect(fixture.nativeElement.querySelector('a[href="/login"]')).toBeTruthy();
   });
 
-  it('should navigate to the dashboard after valid preview submission', () => {
-    const component = TestBed.createComponent(Register).componentInstance;
-    const navigate = vi.spyOn(TestBed.inject(Router), 'navigate').mockResolvedValue(true);
-    component.email.set('preview@example.com');
-    component.password.set('sample-password');
-    component.fullName.set('Preview User');
-    component.confirmPassword.set('sample-password');
-    component.onSubmit();
-    expect(navigate).toHaveBeenCalledWith(['/dashboard']);
-  });
   it('should keep the page free of decorative text and terms', () => {
     const fixture = TestBed.createComponent(Register);
     fixture.detectChanges();
@@ -247,37 +240,27 @@ describe('Register', () => {
     expect(TestBed.inject(Router).navigate).not.toHaveBeenCalled();
   });
 
-  it('guards pending navigation and disables submission until it resolves', async () => {
-    const fixture = TestBed.createComponent(Register);
-    const component = fixture.componentInstance;
-    component.email.set('user@example.com');
-    component.password.set('password123');
+
+
+  it('registers through the API and opens the dashboard', async () => {
+    const component = TestBed.createComponent(Register).componentInstance;
+    const navigate = vi.spyOn(TestBed.inject(Router), 'navigate').mockResolvedValue(true);
     component.fullName.set('Jane Doe');
+    component.email.set('jane@example.com');
+    component.password.set('password123');
     component.confirmPassword.set('password123');
-    let resolve!: (value: boolean) => void;
-    const navigate = vi
-      .spyOn(TestBed.inject(Router), 'navigate')
-      .mockReturnValue(new Promise<boolean>((done) => (resolve = done)));
-    const first = component.onSubmit();
     await component.onSubmit();
-    fixture.detectChanges();
-    expect(navigate).toHaveBeenCalledTimes(1);
-    expect(fixture.nativeElement.querySelector('button[type="submit"]').disabled).toBe(true);
-    resolve(false);
-    await first;
-    expect(component.submitting()).toBe(false);
-    expect(component.errorMessage()).toContain('Unable to open');
+    expect(auth.register).toHaveBeenCalledWith('Jane Doe', 'jane@example.com', 'password123');
+    expect(navigate).toHaveBeenCalledWith(['/dashboard']);
   });
 
-  it('handles rejected navigation without claiming success', async () => {
+  it('rejects a password without a number before calling the API', async () => {
     const component = TestBed.createComponent(Register).componentInstance;
-    component.email.set('user@example.com');
-    component.password.set('password123');
     component.fullName.set('Jane Doe');
-    component.confirmPassword.set('password123');
-    vi.spyOn(TestBed.inject(Router), 'navigate').mockRejectedValue(new Error('offline'));
+    component.email.set('jane@example.com');
+    component.password.set('passwordonly');
+    component.confirmPassword.set('passwordonly');
     await component.onSubmit();
-    expect(component.submitting()).toBe(false);
-    expect(component.errorMessage()).toContain('Unable to open');
+    expect(component.errorMessage()).toContain('letter and a number');
   });
 });

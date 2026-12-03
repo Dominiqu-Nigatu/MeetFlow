@@ -10,10 +10,10 @@
   [class.button--full-width]="fullWidth()"
   [disabled]="disabled() || loading()"
   [attr.type]="type()"
+  [attr.aria-busy]="loading()"
 >
   @if (loading()) {
-    <span class="button__loader"></span>
-  } @else {
-    <span class="button__label">{{ label() }}</span>
+    <span class="button__loader" aria-hidden="true"></span>
   }
+  <span class="button__label">{{ label() }}</span>
 </button>

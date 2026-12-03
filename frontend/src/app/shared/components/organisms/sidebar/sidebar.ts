@@ -1,5 +1,6 @@
 import { Component, inject, input, output, signal } from '@angular/core';
-import { Router, RouterLink, RouterLinkActive } from '@angular/router';
+import { RouterLink, RouterLinkActive } from '@angular/router';
+import { AuthService } from '../../../../core/services/auth';
 
 export interface SidebarItem {
   label: string;
@@ -14,7 +15,7 @@ export interface SidebarItem {
   styleUrl: './sidebar.scss',
 })
 export class Sidebar {
-  private readonly router = inject(Router);
+  private readonly auth = inject(AuthService);
   collapsed = input(false);
   loggingOut = signal(false);
   logoutError = signal('');
@@ -48,9 +49,7 @@ export class Sidebar {
     this.logoutError.set('');
     this.closeRequested.emit();
     try {
-      if (!(await this.router.navigate(['/login']))) {
-        this.logoutError.set('Could not open sign in. Please try again.');
-      }
+      await this.auth.logout();
     } catch {
       this.logoutError.set('Could not open sign in. Please try again.');
     } finally {

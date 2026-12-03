@@ -78,6 +78,14 @@ describe('Button', () => {
     expect(loader).toBeTruthy();
   });
 
+  it('keeps an accessible label beside its spinner', () => {
+    fixture.componentRef.setInput('loading', true);
+    fixture.detectChanges();
+    const button: HTMLButtonElement = fixture.nativeElement.querySelector('button');
+    expect(button.textContent).toContain('Save Changes');
+    expect(button.getAttribute('aria-busy')).toBe('true');
+  });
+
   it('should support full width', () => {
     fixture.componentRef.setInput('fullWidth', true);
     fixture.detectChanges();

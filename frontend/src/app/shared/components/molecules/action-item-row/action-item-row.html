@@ -1,40 +1,45 @@
 @if (editing() || creating()) {
-  <form class="action-editor" (submit)="save($event)">
-    <label [for]="id() + '-description'">Description</label>
-    <input
-      [id]="id() + '-description'"
-      name="description"
-      [(ngModel)]="descriptionDraft"
-      required
-    />
-    <label [for]="id() + '-owner'">Owner</label>
-    <input [id]="id() + '-owner'" name="owner" [(ngModel)]="ownerDraft" />
-    <label [for]="id() + '-date'">Due date</label>
-    <input [id]="id() + '-date'" name="date" type="date" [(ngModel)]="dateDraft" />
-    <label [for]="id() + '-status'">Status</label>
-    <select [id]="id() + '-status'" name="status" [(ngModel)]="statusDraft">
-      <option value="todo">To do</option>
-      <option value="in progress">In progress</option>
-      <option value="done">Done</option>
-    </select>
-    @if (error()) {
-      <p role="alert">{{ error() }}</p>
-    }
-    <div class="editor-buttons">
-      <button type="submit">Save</button><button type="button" (click)="cancel()">Cancel</button>
-      @if (!creating()) {
-        <button type="button" (click)="confirmingDelete.set(true)">Delete</button>
+  <app-modal [title]="creating() ? 'Add action item' : 'Edit action item'" (closed)="cancel()">
+    <form class="action-editor" (submit)="save($event)">
+      <label [for]="id() + '-description'">Description</label>
+      <textarea
+        [id]="id() + '-description'"
+        name="description"
+        rows="5"
+        maxlength="500"
+        [(ngModel)]="descriptionDraft"
+        required
+      ></textarea>
+      <label [for]="id() + '-owner'">Owner</label>
+      <input [id]="id() + '-owner'" name="owner" [(ngModel)]="ownerDraft" />
+      <label [for]="id() + '-date'">Due date</label>
+      <input [id]="id() + '-date'" name="date" type="date" [(ngModel)]="dateDraft" />
+      <label [for]="id() + '-status'">Status</label>
+      <select [id]="id() + '-status'" name="status" [(ngModel)]="statusDraft">
+        <option value="todo">To do</option>
+        <option value="in progress">In progress</option>
+        <option value="done">Done</option>
+      </select>
+      @if (error()) {
+        <p role="alert">{{ error() }}</p>
       }
-    </div>
-    @if (confirmingDelete()) {
-      <div role="group" aria-label="Confirm task deletion">
-        <p>Delete this task? This cannot be undone.</p>
-        <button type="button" (click)="remove()">Confirm delete</button>
-        <button type="button" (click)="confirmingDelete.set(false)">Keep task</button>
+      <div class="editor-buttons">
+        <button type="submit">Save</button><button type="button" (click)="cancel()">Cancel</button>
+        @if (!creating()) {
+          <button type="button" (click)="confirmingDelete.set(true)">Delete</button>
+        }
       </div>
-    }
-  </form>
-} @else {
+      @if (confirmingDelete()) {
+        <div role="group" aria-label="Confirm task deletion">
+          <p>Delete this task? This cannot be undone.</p>
+          <button type="button" (click)="remove()">Confirm delete</button>
+          <button type="button" (click)="confirmingDelete.set(false)">Keep task</button>
+        </div>
+      }
+    </form>
+  </app-modal>
+}
+@if (!creating()) {
   <article
     class="action-item"
     [class.action-item--completed]="completed()"
@@ -48,11 +53,7 @@
         (checkedChange)="onCompletedChange($event)"
       />
     </div>
-    <app-badge
-      [label]="completed() ? 'Completed' : status() === 'in progress' ? 'In progress' : 'Open'"
-      [variant]="completed() ? 'success' : 'warning'"
-      size="sm"
-    />
+    <app-badge [label]="badge().label" [variant]="badge().variant" size="sm" />
     @if (meetingId()) {
       <button type="button" (click)="startEdit()" [attr.aria-label]="'Edit ' + description()">
         Edit
