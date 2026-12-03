@@ -8,7 +8,8 @@
     "backend": "dotnet run --project backend",
     "dev": "concurrently \"npm run frontend\" \"npm run backend\"",
     "format": "prettier --write .",
-    "format:check": "prettier --check ."
+    "format:check": "prettier --check .",
+    "test:backend": "dotnet test backend.Tests"
   },
   "keywords": [],
   "author": "",
