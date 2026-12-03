@@ -1,0 +1,25 @@
+backend/.env.example
+  h_04318c1d16cd5e 3
+  h_04318c1d16cd5e 1-2,4-5
+backend/.gitignore
+  h_04318c1d16cd5e 1-6
+backend/Properties/launchSettings.json
+  h_04318c1d16cd5e 1-23
+backend/appsettings.Development.json
+  h_04318c1d16cd5e 1-5
+backend/appsettings.json
+  h_04318c1d16cd5e 1-9
+package.json
+  h_04318c1d16cd5e 11-12
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "c0d580a5862566d389d3198dd80bc1cf5b3f76d6",
+  "prompts": {},
+  "humans": {
+    "h_04318c1d16cd5e": {
+      "author": "Dominiqu <ndominiqu@gmail.com>"
+    }
+  }
+}
