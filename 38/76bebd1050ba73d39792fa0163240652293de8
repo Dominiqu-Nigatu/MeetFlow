@@ -1,0 +1,22 @@
+frontend/src/app/app.routes.ts
+  h_04318c1d16cd5e 10,24
+frontend/src/app/core/auth.http.ts
+  h_04318c1d16cd5e 1-21
+frontend/src/app/core/services/auth.ts
+  h_04318c1d16cd5e 1-72
+frontend/src/app/core/api.ts
+  h_04318c1d16cd5e 1-17
+frontend/src/app/app.config.ts
+  h_04318c1d16cd5e 2,5,8
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "3876bebd1050ba73d39792fa0163240652293de8",
+  "prompts": {},
+  "humans": {
+    "h_04318c1d16cd5e": {
+      "author": "Dominiqu <ndominiqu@gmail.com>"
+    }
+  }
+}
