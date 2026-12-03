@@ -3,7 +3,6 @@ import { RouterLink } from '@angular/router';
 import { Button } from '../../atoms/button/button';
 import { Input } from '../../atoms/input/input';
 import { FileUpload } from '../../atoms/file-upload/file-upload';
-
 import { WorkspaceStore } from '../../../../core/services/workspace-store';
 import { apiMessage } from '../../../../core/api';
 
@@ -91,7 +90,6 @@ export class MeetingUploadPanel {
       const text = this.transcriptText();
       if (this.mode() === 'file' && !/\.(txt|vtt|md)$/i.test(file!.name))
         throw new Error('Please choose a TXT, VTT or MD transcript.');
-      // Saving returns immediately; the store watches the background AI job.
       const id = await this.store.createMeeting(
         title,
         date ?? '',

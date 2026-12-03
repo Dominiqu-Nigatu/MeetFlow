@@ -23,7 +23,6 @@
       <div class="overview-value">{{ completedCount() }}</div>
     </article>
   </section>
-  <!-- Step 1: pick the meeting in a modal. Step 2: the add form opens in its own modal. -->
   @if (addOpen() && !meetingId) {
     <app-modal title="Add action item" (closed)="closeAdd()">
       <div class="meeting-picker">

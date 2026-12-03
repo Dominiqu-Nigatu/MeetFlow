@@ -59,7 +59,7 @@ export class Account {
     this.deleting.set(true);
     this.errorMessage.set('');
     try {
-      await this.auth.deleteAccount(this.password()); // server soft-deletes and we are signed out
+      await this.auth.deleteAccount(this.password());
       this.deletedAt.set(new Date().toISOString());
     } catch (e) {
       this.errorMessage.set(apiMessage(e, 'Could not delete the account. Nothing was changed.'));

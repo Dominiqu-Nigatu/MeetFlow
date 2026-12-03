@@ -25,7 +25,6 @@ export class ActionItemRow {
   saved = output<void>();
   cancelled = output<void>();
   readonly store = inject(WorkspaceStore);
-  /** Shows the real status. "Overdue" is not stored: it means not done and the due date has passed. */
   readonly badge = computed<{ label: string; variant: 'success' | 'danger' | 'info' | 'neutral' }>(
     () => {
       const status = this.completed() ? 'done' : this.status();
@@ -89,8 +88,6 @@ export class ActionItemRow {
   completedChange = output<boolean>();
 
   restoreCheckbox(event: Event): void {
-    // Native checkboxes toggle before change handlers. Restore the persisted value
-    // if the parent could not save; a failed save must not look completed.
     if (!this.meetingId()) return;
     const action = this.store.notes(this.meetingId()).actions.find((a) => a.id === this.id());
     if (action && event.target instanceof HTMLInputElement) event.target.checked = action.completed;

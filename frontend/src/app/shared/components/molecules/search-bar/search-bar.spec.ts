@@ -4,15 +4,12 @@ import { SearchBar } from './search-bar';
 describe('SearchBar', () => {
   let component: SearchBar;
   let fixture: ComponentFixture<SearchBar>;
-
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [SearchBar],
     }).compileComponents();
-
     fixture = TestBed.createComponent(SearchBar);
     fixture.detectChanges();
-
     component = fixture.componentInstance;
   });
 
@@ -36,14 +33,12 @@ describe('SearchBar', () => {
   it('should support a custom placeholder', () => {
     fixture.componentRef.setInput('placeholder', 'Search meetings');
     fixture.detectChanges();
-
     const input = fixture.nativeElement.querySelector('input');
     expect(input.placeholder).toBe('Search meetings');
   });
 
   it('should update the query when the input changes', () => {
     component.onValueChange('Project meeting');
-
     expect(component.query()).toBe('Project meeting');
   });
 
@@ -51,7 +46,6 @@ describe('SearchBar', () => {
     const emitSpy = vi.spyOn(component.search, 'emit');
 
     component.onValueChange('Project meeting');
-
     const event = new Event('submit', { cancelable: true });
     fixture.nativeElement.querySelector('form').dispatchEvent(event);
 
@@ -60,25 +54,20 @@ describe('SearchBar', () => {
 
   it('should trim whitespace before searching', () => {
     const emitSpy = vi.spyOn(component.search, 'emit');
-
     component.onValueChange('  Project meeting  ');
     component.onSubmit(new Event('submit'));
-
     expect(emitSpy).toHaveBeenCalledWith('Project meeting');
   });
 
   it('should emit an empty search to restore all results', () => {
     const emitSpy = vi.spyOn(component.search, 'emit');
-
     component.onSubmit(new Event('submit'));
-
     expect(emitSpy).toHaveBeenCalledWith('');
   });
 
   it('should support a disabled state', () => {
     fixture.componentRef.setInput('disabled', true);
     fixture.detectChanges();
-
     const input = fixture.nativeElement.querySelector('input');
     expect(input.disabled).toBe(true);
   });
@@ -91,7 +80,6 @@ describe('SearchBar live search', () => {
     fixture.detectChanges();
     const emitSpy = vi.spyOn(fixture.componentInstance.search, 'emit');
     const input = fixture.nativeElement.querySelector('input') as HTMLInputElement;
-
     for (const value of ['P', 'Project', '']) {
       input.value = value;
       input.dispatchEvent(new Event('input', { bubbles: true }));

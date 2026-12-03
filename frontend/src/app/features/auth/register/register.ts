@@ -95,12 +95,11 @@ export class Register {
     if (this.submitting()) return;
     this.submitted.set(true);
     this.errorMessage.set('');
-
     const fullName = this.fullName().trim();
     const email = this.email().trim();
     const password = this.password();
     const confirmPassword = this.confirmPassword();
-
+    
     if (!fullName || !email || !password || !confirmPassword) {
       this.errorMessage.set('Please fill in all required fields.');
       return;

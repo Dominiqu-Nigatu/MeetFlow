@@ -15,9 +15,7 @@ export interface WorkspaceAction extends ActionDraft {
   meetingId: string;
   completed: boolean;
   meetingTitle: string;
-  /** AI left owner or date blank: the user should look at it. */
   needsReview?: boolean;
-  /** Transcript line the AI took this from. */
   sourceQuote?: string | null;
 }
 export interface MeetingNotes {
@@ -30,7 +28,7 @@ export interface WorkspaceMeeting {
   title: string;
   transcript: string;
   meetingDate: string;
-  sample: boolean; // kept for the templates; real data is never a sample
+  sample: boolean;
 }
 export type AnalysisState = { status: 'idle' | 'loading' | 'error' | 'no-result'; message: string };
 
@@ -59,10 +57,6 @@ interface MeetingDto {
 const emptyNotes = (): MeetingNotes => ({ summary: '', decisions: [], actions: [] });
 const API = `${API_URL}/meetings`;
 
-/**
- * Client-side copy of the user's data, backed by the API.
- * Edits are applied immediately (optimistic) and rolled back by reloading the meeting if the server refuses.
- */
 @Injectable({ providedIn: 'root' })
 export class WorkspaceStore {
   private readonly http = inject(HttpClient);
@@ -109,7 +103,6 @@ export class WorkspaceStore {
   readonly meetings = signal<WorkspaceMeeting[]>([]);
   readonly analysis = signal<Record<string, AnalysisState>>({});
   private readonly notesById = signal<Record<string, MeetingNotes>>({});
-  /** Actions created optimistically get a temporary id until the server answers. */
   private readonly pendingCreates = new Map<string, Promise<string>>();
 
   readonly actions = computed(() =>
@@ -137,7 +130,6 @@ export class WorkspaceStore {
     this.loadError.set('');
   }
 
-  /** Loads every meeting with its notes. Fine for a small personal workspace. */
   async refresh(): Promise<void> {
     const generation = this.generation;
     try {
@@ -160,14 +152,12 @@ export class WorkspaceStore {
   }
 
   private async reload(id: string, generation: number) {
-    // A rollback belongs to the session that dispatched the edit, not whoever is signed in now.
     if (generation !== this.generation) return;
     try {
       const dto = await firstValueFrom(this.http.get<MeetingDto>(`${API}/${id}`));
       if (generation !== this.generation) return;
       this.upsert(dto);
     } catch {
-      /* the error message is already shown */
     }
   }
 
@@ -230,14 +220,14 @@ export class WorkspaceStore {
     };
   }
 
-  /** Return as soon as saved. The server worker runs AI; polling updates the UI. */
+
   async createMeeting(
     title: string,
     date: string,
     input: { text: string } | { file: File },
   ): Promise<string> {
     const generation = this.generation;
-    const day = date || new Date().toLocaleDateString('en-CA'); // local YYYY-MM-DD
+    const day = date || new Date().toLocaleDateString('en-CA');
     const request =
       'file' in input
         ? this.http.post<MeetingDto>(`${API}/upload`, this.form(title, day, input.file))
@@ -367,7 +357,6 @@ export class WorkspaceStore {
     return action.status !== 'done' && !!action.dueDate && action.dueDate < local;
   }
 
-  /** (Re)runs the AI. The server keeps the user's own and edited items. */
   async analyze(id: string): Promise<void> {
     if (!this.meeting(id) || this.analysis()[id]?.status === 'loading') return;
     const generation = this.generation;
@@ -399,7 +388,7 @@ export class WorkspaceStore {
     const notes = this.notes(meetingId);
     this.notesById.update((n) => ({ ...n, [meetingId]: { ...notes, actions: fn(notes.actions) } }));
   }
-  /** Runs a save in the background; on failure show why and restore the server's version. */
+
   private send(meetingId: string, request: unknown, generation = this.generation) {
     const p = request instanceof Promise ? request : firstValueFrom(request as never);
     p.then(() => {

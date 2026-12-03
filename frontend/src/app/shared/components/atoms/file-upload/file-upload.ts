@@ -30,7 +30,6 @@ export class FileUpload {
   onFileInput(event: Event): void {
     const inputElement = event.target as HTMLInputElement;
     const file = inputElement.files?.[0];
-
     if (file) {
       this.validateFile(file);
     }
@@ -40,7 +39,6 @@ export class FileUpload {
 
   onDragOver(event: DragEvent): void {
     event.preventDefault();
-
     if (!this.disabled()) {
       this.isDragging.set(true);
     }
@@ -54,11 +52,8 @@ export class FileUpload {
   onDrop(event: DragEvent): void {
     event.preventDefault();
     this.isDragging.set(false);
-
     if (this.disabled()) return;
-
     const file = event.dataTransfer?.files[0];
-
     if (file) {
       this.validateFile(file);
     }
@@ -67,19 +62,15 @@ export class FileUpload {
   validateFile(file: File): void {
     if (this.disabled()) return;
     const extension = `.${file.name.split('.').pop()?.toLowerCase()}`;
-
     if (!this.acceptedExtensions.includes(extension)) {
       this.setError(`Invalid file type. Accepted formats: ${this.accept()}`);
       return;
     }
-
     const maxSizeBytes = this.maxSizeMB() * 1024 * 1024;
-
     if (file.size > maxSizeBytes) {
       this.setError(`File is too large. Maximum size is ${this.maxSizeMB()} MB.`);
       return;
     }
-
     this.errorMessage.set(null);
     this.selectedFile.set(file);
     this.fileSelected.emit(file);
@@ -104,7 +95,6 @@ export class FileUpload {
     if (bytes < 1024 * 1024) {
       return `${(bytes / 1024).toFixed(1)} KB`;
     }
-
     return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
   }
 }

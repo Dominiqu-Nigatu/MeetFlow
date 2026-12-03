@@ -67,6 +67,5 @@ export class Dashboard {
     if (action) this.store.completeAction(action.meetingId, action.id, event.completed);
   }
   onUploadMeeting(_data: MeetingUploadData): void {
-    /* Upload panel owns saving. Signals update automatically. */
   }
 }

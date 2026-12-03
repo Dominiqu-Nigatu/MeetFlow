@@ -9,7 +9,6 @@ describe('DashboardStats', () => {
     await TestBed.configureTestingModule({
       imports: [DashboardStats],
     }).compileComponents();
-
     fixture = TestBed.createComponent(DashboardStats);
     fixture.detectChanges();
     component = fixture.componentInstance;
@@ -21,7 +20,6 @@ describe('DashboardStats', () => {
 
   it('should display the default statistics', () => {
     const text = fixture.nativeElement.textContent;
-
     expect(text).toContain('Total Meetings');
     expect(text).toContain('Action Items');
     expect(text).toContain('Completed Tasks');
@@ -30,7 +28,6 @@ describe('DashboardStats', () => {
 
   it('should display the default metric values', () => {
     const text = fixture.nativeElement.textContent;
-
     expect(text).toContain('24');
     expect(text).toContain('38');
     expect(text).toContain('29');
@@ -39,7 +36,6 @@ describe('DashboardStats', () => {
 
   it('should render four statistic cards by default', () => {
     const cards = fixture.nativeElement.querySelectorAll('.stat-card');
-
     expect(cards.length).toBe(4);
   });
 
@@ -82,7 +78,6 @@ describe('DashboardStats', () => {
   it('should display an empty state when there are no statistics', () => {
     fixture.componentRef.setInput('stats', []);
     fixture.detectChanges();
-
     expect(fixture.nativeElement.querySelector('.dashboard-stats__empty')).toBeTruthy();
   });
 });

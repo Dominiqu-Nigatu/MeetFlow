@@ -28,7 +28,7 @@ export class MainLayout {
   pageTitle = signal('Dashboard');
 
   constructor(router: Router) {
-    void inject(WorkspaceStore).refresh(); // load this user's data once the layout (login-protected) opens
+    void inject(WorkspaceStore).refresh();
     this.updatePageTitle(router.url);
     router.events
       .pipe(

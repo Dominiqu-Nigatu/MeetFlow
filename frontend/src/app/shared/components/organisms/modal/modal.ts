@@ -8,11 +8,6 @@ import {
   viewChild,
 } from '@angular/core';
 
-/**
- * Reusable modal built on the native <dialog> element (focus trap, backdrop and aria-modal come for free).
- * Create it with @if when it should be open; it closes via Escape, the X button or a click on the backdrop.
- * Usage: <app-modal title="Edit" (closed)="...">content</app-modal>
- */
 @Component({
   selector: 'app-modal',
   standalone: true,
@@ -28,7 +23,7 @@ import {
         <header class="modal__header">
           <h2 [id]="titleId">{{ title() }}</h2>
           <button type="button" class="modal__close" aria-label="Close" (click)="closed.emit()">
-            ×
+            x
           </button>
         </header>
         <ng-content />

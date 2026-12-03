@@ -46,16 +46,13 @@ describe('Navbar', () => {
   it('should hide the search bar when disabled', () => {
     fixture.componentRef.setInput('showSearch', false);
     fixture.detectChanges();
-
     expect(fixture.nativeElement.querySelector('app-search-bar')).toBeNull();
   });
 
   it('should emit when the menu button is clicked', () => {
     const spy = vi.fn();
     component.menuClicked.subscribe(spy);
-
     component.onMenuClick();
-
     expect(spy).toHaveBeenCalled();
   });
 
@@ -66,18 +63,14 @@ describe('Navbar', () => {
   it('should emit when the profile is clicked', () => {
     const spy = vi.fn();
     component.profileClicked.subscribe(spy);
-
     component.onProfileClick();
-
     expect(spy).toHaveBeenCalled();
   });
 
   it('should emit search queries', () => {
     const spy = vi.fn();
     component.searchSubmitted.subscribe(spy);
-
     component.onSearch('Project planning');
-
     expect(spy).toHaveBeenCalledWith('Project planning');
   });
 });

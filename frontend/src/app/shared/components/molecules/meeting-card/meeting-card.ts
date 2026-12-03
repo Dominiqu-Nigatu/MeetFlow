@@ -14,9 +14,7 @@ export class MeetingCard {
   duration = input.required<string>();
   summaryStatus = input<'completed' | 'processing' | 'pending'>('pending');
   actionItemCount = input(0);
-
   selected = output<void>();
-
   onSelect(): void {
     this.selected.emit();
   }

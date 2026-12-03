@@ -32,15 +32,12 @@ describe('MainLayout', () => {
 
   it('should collapse the sidebar when toggled', () => {
     const fixture = TestBed.createComponent(MainLayout);
-
     fixture.componentInstance.toggleSidebar();
-
     expect(fixture.componentInstance.sidebarCollapsed()).toBe(true);
   });
 
   it('should expand the sidebar when toggled twice', () => {
     const fixture = TestBed.createComponent(MainLayout);
-
     fixture.componentInstance.toggleSidebar();
     fixture.componentInstance.toggleSidebar();
 
@@ -49,35 +46,28 @@ describe('MainLayout', () => {
 
   it('should open the mobile sidebar', () => {
     const fixture = TestBed.createComponent(MainLayout);
-
     fixture.componentInstance.openMobileSidebar();
-
     expect(fixture.componentInstance.mobileSidebarOpen()).toBe(true);
   });
 
   it('should close the mobile sidebar', () => {
     const fixture = TestBed.createComponent(MainLayout);
-
     fixture.componentInstance.openMobileSidebar();
     fixture.componentInstance.closeMobileSidebar();
-
     expect(fixture.componentInstance.mobileSidebarOpen()).toBe(false);
   });
 
   it('should update the page title when navigating', () => {
     const fixture = TestBed.createComponent(MainLayout);
-
     fixture.componentInstance.onNavigationSelected({
       label: 'Meetings',
       path: '/meetings',
     });
-
     expect(fixture.componentInstance.pageTitle()).toBe('Meetings');
   });
 
   it('should close the mobile sidebar after navigation', () => {
     const fixture = TestBed.createComponent(MainLayout);
-
     fixture.componentInstance.openMobileSidebar();
     fixture.componentInstance.onNavigationSelected({
       label: 'Meetings',
@@ -90,9 +80,7 @@ describe('MainLayout', () => {
   it('should toggle the sidebar on desktop when the menu is clicked', () => {
     const fixture = TestBed.createComponent(MainLayout);
     Object.defineProperty(window, 'innerWidth', { configurable: true, value: 1024 });
-
     fixture.componentInstance.onMenuClicked();
-
     expect(fixture.componentInstance.sidebarCollapsed()).toBe(true);
     expect(fixture.componentInstance.mobileSidebarOpen()).toBe(false);
   });
@@ -100,20 +88,16 @@ describe('MainLayout', () => {
   it('should toggle the collapsed state when menu is clicked again', () => {
     const fixture = TestBed.createComponent(MainLayout);
     Object.defineProperty(window, 'innerWidth', { configurable: true, value: 1024 });
-
     fixture.componentInstance.onMenuClicked();
     fixture.componentInstance.onMenuClicked();
-
     expect(fixture.componentInstance.sidebarCollapsed()).toBe(false);
   });
 
   it('should open the full sidebar on mobile when the menu is clicked', () => {
     const fixture = TestBed.createComponent(MainLayout);
     Object.defineProperty(window, 'innerWidth', { configurable: true, value: 390 });
-
     fixture.componentInstance.sidebarCollapsed.set(true);
     fixture.componentInstance.onMenuClicked();
-
     expect(fixture.componentInstance.sidebarCollapsed()).toBe(false);
     expect(fixture.componentInstance.mobileSidebarOpen()).toBe(true);
 
@@ -123,21 +107,18 @@ describe('MainLayout', () => {
   it('should render the sidebar', () => {
     const fixture = TestBed.createComponent(MainLayout);
     fixture.detectChanges();
-
     expect(fixture.nativeElement.querySelector('app-sidebar')).toBeTruthy();
   });
 
   it('should render the navbar', () => {
     const fixture = TestBed.createComponent(MainLayout);
     fixture.detectChanges();
-
     expect(fixture.nativeElement.querySelector('app-navbar')).toBeTruthy();
   });
 
   it('should render the router outlet', () => {
     const fixture = TestBed.createComponent(MainLayout);
     fixture.detectChanges();
-
     expect(fixture.nativeElement.querySelector('router-outlet')).toBeTruthy();
   });
   it('should restore the original page when the top search is cleared', () => {
@@ -146,7 +127,6 @@ describe('MainLayout', () => {
     const url = vi.spyOn(router, 'url', 'get').mockReturnValue('/dashboard');
     const navigate = vi.spyOn(router, 'navigate').mockResolvedValue(true);
     const navigateByUrl = vi.spyOn(router, 'navigateByUrl').mockResolvedValue(true);
-
     fixture.componentInstance.onMeetingSearch('frontend');
     expect(navigate).toHaveBeenCalledWith(['/meetings']);
     url.mockReturnValue('/meetings');

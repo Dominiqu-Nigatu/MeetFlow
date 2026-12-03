@@ -4,18 +4,15 @@ import { MeetingCard } from './meeting-card';
 describe('MeetingCard', () => {
   let component: MeetingCard;
   let fixture: ComponentFixture<MeetingCard>;
-
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [MeetingCard],
     }).compileComponents();
-
     fixture = TestBed.createComponent(MeetingCard);
     fixture.componentRef.setInput('title', 'Project Planning');
     fixture.componentRef.setInput('date', '24 November 2026');
     fixture.componentRef.setInput('duration', '45 minutes');
     fixture.detectChanges();
-
     component = fixture.componentInstance;
   });
 
@@ -42,30 +39,25 @@ describe('MeetingCard', () => {
   it('should display the action item count', () => {
     fixture.componentRef.setInput('actionItemCount', 3);
     fixture.detectChanges();
-
     expect(fixture.nativeElement.textContent).toContain('3 action items');
   });
 
   it('should emit selected when clicked', () => {
     const spy = vi.fn();
     component.selected.subscribe(spy);
-
     fixture.nativeElement.querySelector('.meeting-card').click();
-
     expect(spy).toHaveBeenCalled();
   });
 
   it('should display completed status', () => {
     fixture.componentRef.setInput('summaryStatus', 'completed');
     fixture.detectChanges();
-
     expect(fixture.nativeElement.textContent).toContain('completed');
   });
 
   it('should display processing status', () => {
     fixture.componentRef.setInput('summaryStatus', 'processing');
     fixture.detectChanges();
-
     expect(fixture.nativeElement.textContent).toContain('processing');
   });
   it('should not display decorative metadata icons', () => {
