@@ -1,0 +1,28 @@
+README.md
+  h_04318c1d16cd5e 3-11,13-34,36
+  s_b8c5c158250565::t_47bfdba37784f7 12
+  s_b8c5c158250565::t_6b3d860fa34600 35
+package.json
+  s_b8c5c158250565::t_a8deb97c24e069 11
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "c2fbcaa61b593861bba67921570e552f34ccfcab",
+  "prompts": {},
+  "humans": {
+    "h_04318c1d16cd5e": {
+      "author": "Dominiqu <ndominiqu@gmail.com>"
+    }
+  },
+  "sessions": {
+    "s_b8c5c158250565": {
+      "agent_id": {
+        "tool": "github-copilot-cli",
+        "id": "38dcd6c9-2bc0-424e-8481-92a92fa00e0f",
+        "model": "unknown"
+      },
+      "human_author": "Dominiqu <ndominiqu@gmail.com>"
+    }
+  }
+}
