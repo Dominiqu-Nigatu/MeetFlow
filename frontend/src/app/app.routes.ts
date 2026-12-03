@@ -7,7 +7,7 @@ import { MeetingList } from './features/meetings/meeting-list/meeting-list';
 import { MeetingDetail } from './features/meetings/meeting-detail/meeting-detail';
 import { TranscriptUpload } from './features/meetings/transcript-upload/transcript-upload';
 import { ActionItems } from './features/action-items/action-items/action-items';
-
+import { authGuard } from './core/auth.http';
 import { Account } from './features/account/account/account';
 
 export const routes: Routes = [
@@ -21,6 +21,7 @@ export const routes: Routes = [
   {
     path: '',
     component: MainLayout,
+    canActivate: [authGuard],
     children: [
       { path: 'account', component: Account },
       {
