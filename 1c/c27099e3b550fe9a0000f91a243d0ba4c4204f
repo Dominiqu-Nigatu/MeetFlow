@@ -1,0 +1,23 @@
+frontend/src/app/shared/components/organisms/modal/modal.ts
+  h_04318c1d16cd5e 26
+frontend/src/app/features/account/account/account.ts
+  h_04318c1d16cd5e 62
+frontend/src/app/core/services/workspace-store.ts
+  h_04318c1d16cd5e 223,391
+  h_04318c1d16cd5e 31,230
+frontend/src/app/layouts/main-layout/main-layout.ts
+  h_04318c1d16cd5e 31
+frontend/src/app/features/auth/register/register.ts
+  h_04318c1d16cd5e 102
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "1cc27099e3b550fe9a0000f91a243d0ba4c4204f",
+  "prompts": {},
+  "humans": {
+    "h_04318c1d16cd5e": {
+      "author": "Dominiqu <ndominiqu@gmail.com>"
+    }
+  }
+}
