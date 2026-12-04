@@ -1,0 +1,26 @@
+backend/Program.cs
+  s_b8c5c158250565::t_6b12dc54bdcdd6 122-123
+backend/ApiDocumentation.cs
+  s_b8c5c158250565::t_c7af4dca9649fe 11
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "db8913e2e2c89a607696d9bf109ef5141c37eccb",
+  "prompts": {},
+  "humans": {
+    "h_04318c1d16cd5e": {
+      "author": "Dominiqu <ndominiqu@gmail.com>"
+    }
+  },
+  "sessions": {
+    "s_b8c5c158250565": {
+      "agent_id": {
+        "tool": "github-copilot-cli",
+        "id": "38dcd6c9-2bc0-424e-8481-92a92fa00e0f",
+        "model": "unknown"
+      },
+      "human_author": "Dominiqu <ndominiqu@gmail.com>"
+    }
+  }
+}
