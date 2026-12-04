@@ -20,16 +20,6 @@
         aria-label="Confirm account deletion"
       >
         <app-input
-          id="delete-confirmation"
-          label="Type DELETE to confirm"
-          [value]="confirmation()"
-          [required]="true"
-          [disabled]="deleting()"
-          [error]="confirmationError()"
-          (focusout)="touched.set(true)"
-          (valueChange)="confirmation.set($event)"
-        />
-        <app-input
           id="delete-password"
           label="Your password"
           type="password"

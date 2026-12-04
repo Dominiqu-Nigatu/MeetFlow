@@ -17,24 +17,12 @@ export class Account {
   private readonly auth = inject(AuthService);
   password = signal('');
   confirming = signal(false);
-  confirmation = signal('');
-  submitted = signal(false);
-  touched = signal(false);
   deleting = signal(false);
   deletedAt = signal<string | null>(null);
   errorMessage = signal('');
 
-  confirmationError(): string {
-    return (this.submitted() || this.touched()) && this.confirmation() !== 'DELETE'
-      ? 'Type DELETE exactly to confirm.'
-      : '';
-  }
-
   beginDeletion(): void {
-    this.confirmation.set('');
     this.password.set('');
-    this.submitted.set(false);
-    this.touched.set(false);
     this.errorMessage.set('');
     this.confirming.set(true);
   }
@@ -42,16 +30,11 @@ export class Account {
   cancelDeletion(): void {
     if (this.deleting()) return;
     this.confirming.set(false);
-    this.confirmation.set('');
-    this.submitted.set(false);
-    this.touched.set(false);
     this.errorMessage.set('');
   }
 
   async deleteAccount(): Promise<void> {
     if (this.deleting() || !this.confirming() || this.deletedAt()) return;
-    this.submitted.set(true);
-    if (this.confirmationError()) return;
     if (!this.password()) {
       this.errorMessage.set('Enter your password to confirm.');
       return;
