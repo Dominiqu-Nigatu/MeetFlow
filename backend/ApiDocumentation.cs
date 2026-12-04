@@ -8,29 +8,7 @@ public static class ApiDocumentation
 {
     public static void Configure(OpenApiOptions options) => options.AddDocumentTransformer((doc, _, _) =>
     {
-        doc.Info = new OpenApiInfo {
-            Title = "MeetFlow API", Version = "v1",
-            Description = """
-                Test the meeting-notes API here without writing code.
-
-                **Start here:** Open POST /api/auth/login and send the example demo credentials.
-                Copy `token` from the response, open the authentication control, select Bearer,
-                and paste just the token (without the word Bearer). Protected requests will add
-                the Authorization header automatically. Tokens expire after two hours.
-
-                Create a meeting using pasted text or a TXT/VTT/MD file. Creation returns 201
-                as soon as the transcript is saved. GET the meeting again to watch
-                analysisStatus change from pending to processing, then done or failed.
-                A failed AI run does not delete the transcript; POST /analyze queues a retry.
-                Free OpenRouter models may be rate limited, unavailable or slow.
-
-                Seed accounts: demo@meetflow.test and other@meetflow.test, both with
-                password Password123. Use the second account to verify isolation: an ID
-                owned by the first account returns 404. Example request data is fictional.
-                Deleting an account soft-deletes it and invalidates its existing tokens.
-                Register a disposable account for this test; do not delete the demo accounts.
-                """
-        };
+        doc.Info = new OpenApiInfo { Title = "MeetFlow API", Version = "v1" };
         doc.Components ??= new();
         doc.Components.SecuritySchemes ??= new Dictionary<string, IOpenApiSecurityScheme>();
         doc.Components.SecuritySchemes["Bearer"] = new OpenApiSecurityScheme {

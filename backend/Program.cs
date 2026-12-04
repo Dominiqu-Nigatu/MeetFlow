@@ -119,7 +119,8 @@ app.UseAuthentication();
 app.UseAuthorization();
 
 app.MapOpenApi().AllowAnonymous();
-app.MapScalarApiReference(o => o.WithTitle("MeetFlow API").AddPreferredSecuritySchemes("Bearer")).AllowAnonymous();
+app.MapScalarApiReference(o => o.WithTitle("MeetFlow API").AddPreferredSecuritySchemes("Bearer")
+    .HideModels().HideClientButton()).AllowAnonymous();
 
 //creates signed pass expiring in 2hrs
 string Token(User u)
