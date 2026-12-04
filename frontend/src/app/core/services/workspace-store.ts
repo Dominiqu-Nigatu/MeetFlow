@@ -15,7 +15,6 @@ export interface WorkspaceAction extends ActionDraft {
   meetingId: string;
   completed: boolean;
   meetingTitle: string;
-  needsReview?: boolean;
   sourceQuote?: string | null;
 }
 export interface MeetingNotes {
@@ -39,7 +38,6 @@ interface ActionDto {
   owner: string | null;
   dueDate: string | null;
   status: ActionStatus;
-  needsReview: boolean;
   sourceQuote: string | null;
 }
 interface MeetingDto {
@@ -215,7 +213,6 @@ export class WorkspaceStore {
       dueDate: a.dueDate,
       status: a.status,
       completed: a.status === 'done',
-      needsReview: a.needsReview,
       sourceQuote: a.sourceQuote,
     };
   }
@@ -309,9 +306,7 @@ export class WorkspaceStore {
       owner: draft.owner?.trim() || null,
     };
     this.setActions(meetingId, (list) =>
-      list.map((a) =>
-        a.id === id ? { ...a, ...next, completed: next.status === 'done', needsReview: false } : a,
-      ),
+      list.map((a) => (a.id === id ? { ...a, ...next, completed: next.status === 'done' } : a)),
     );
     this.send(
       meetingId,
