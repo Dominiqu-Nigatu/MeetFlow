@@ -1,0 +1,160 @@
+<div class="meeting-detail-page">
+  <button type="button" class="back-button" (click)="onBack()">Back to meetings</button>
+  @if (store.storageError()) {
+    <p role="alert">{{ store.storageError() }}</p>
+  }
+  @if (meeting(); as meeting) {
+    <header>
+      <h1>{{ meeting.title }}</h1>
+      <p>{{ meeting.meetingDate }}</p>
+      @if (meeting.sample) {
+        <p class="sample-notice">
+          Sample meeting — demonstration content, not an uploaded transcript.
+        </p>
+      }
+    </header>
+    <section
+      aria-labelledby="analysis-heading"
+      [attr.aria-busy]="analysisState().status === 'loading'"
+    >
+      <h2 id="analysis-heading">AI analysis</h2>
+      @if (!analysisState().message) {
+        <p>
+          Run the analysis to generate a summary, decisions and action items. You can also edit
+          everything manually.
+        </p>
+      }
+      @if (analysisState().message) {
+        <p [attr.role]="analysisState().status === 'error' ? 'alert' : 'status'">
+          {{ analysisState().message }}
+        </p>
+      }
+      <app-button
+        [label]="
+          analysisState().status === 'loading'
+            ? 'Analysing…'
+            : analysisState().status === 'error'
+              ? 'Retry analysis'
+              : 'Analyse transcript'
+        "
+        [loading]="analysisState().status === 'loading'"
+        (click)="analyze()"
+      />
+    </section>
+    <section aria-labelledby="summary-heading">
+      <div class="section-header">
+        <h2 id="summary-heading">Summary</h2>
+        <button
+          type="button"
+          [disabled]="analysisState().status === 'loading'"
+          (click)="startEdit('summary')"
+        >
+          Edit summary
+        </button>
+      </div>
+      @if (editing() === 'summary') {
+        <form (submit)="saveNotes($event)">
+          <label for="summary-draft">Summary</label
+          ><textarea
+            id="summary-draft"
+            name="summary"
+            rows="6"
+            [(ngModel)]="summaryDraft"
+          ></textarea>
+          <div class="buttons">
+            <button type="submit">Save</button
+            ><button type="button" (click)="editing.set(null)">Cancel</button>
+          </div>
+        </form>
+      } @else {
+        <p class="notes-text">{{ notes().summary || 'No summary yet.' }}</p>
+      }
+    </section>
+    <section aria-labelledby="decisions-heading">
+      <div class="section-header">
+        <h2 id="decisions-heading">Decisions</h2>
+        <button
+          type="button"
+          [disabled]="analysisState().status === 'loading'"
+          (click)="startEdit('decisions')"
+        >
+          Edit decisions
+        </button>
+      </div>
+      @if (editing() === 'decisions') {
+        <form (submit)="saveNotes($event)">
+          <label for="decisions-draft">Decisions (one per line)</label
+          ><textarea
+            id="decisions-draft"
+            name="decisions"
+            rows="5"
+            [(ngModel)]="decisionsDraft"
+          ></textarea>
+          <div class="buttons">
+            <button type="submit">Save</button
+            ><button type="button" (click)="editing.set(null)">Cancel</button>
+          </div>
+        </form>
+      } @else {
+        <ul>
+          @for (decision of notes().decisions; track $index) {
+            <li>{{ decision }}</li>
+          } @empty {
+            <li>No decisions yet.</li>
+          }
+        </ul>
+      }
+    </section>
+    <section aria-labelledby="actions-heading">
+      <div class="section-header">
+        <h2 id="actions-heading">Action items</h2>
+        <button type="button" (click)="addingAction.set(true)">Add action item</button>
+      </div>
+      @if (addingAction()) {
+        <app-action-item-row
+          [id]="'new-' + meeting.id"
+          description=""
+          [meetingId]="meeting.id"
+          [creating]="true"
+          (saved)="addingAction.set(false)"
+          (cancelled)="addingAction.set(false)"
+        />
+      }
+      @for (action of notes().actions; track action.id) {
+        <app-action-item-row
+          [id]="action.id"
+          [description]="action.description"
+          [owner]="action.owner"
+          [dueDate]="action.dueDate"
+          [status]="action.status"
+          [meetingId]="meeting.id"
+          [completed]="action.completed"
+          (completedChange)="store.completeAction(meeting.id, action.id, $event)"
+        />
+      }
+      @if (!notes().actions.length && !addingAction()) {
+        <p>No action items yet.</p>
+      }
+    </section>
+    <section aria-labelledby="transcript-heading">
+      <div class="section-header">
+        <h2 id="transcript-heading">Original transcript</h2>
+        <app-button
+          label="Download transcript (.txt)"
+          variant="outline"
+          (click)="downloadTranscript()"
+        />
+      </div>
+      @if (downloadError()) {
+        <p role="alert">{{ downloadError() }}</p>
+      }
+    </section>
+  } @else if (!store.loaded()) {
+    <p role="status">Loading meeting…</p>
+  } @else {
+    <h1>Meeting not found</h1>
+    <p role="alert">
+      {{ store.loadError() || 'This meeting does not exist.' }}
+    </p>
+  }
+</div>

@@ -1,0 +1,87 @@
+:host {
+  display: block;
+}
+.meeting-detail-page {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+header h1 {
+  margin: 0 0 12px;
+  font-size: var(--text-3xl);
+}
+section {
+  padding: 24px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xl);
+}
+h2 {
+  margin: 0;
+  font-size: var(--text-xl);
+}
+p,
+li {
+  line-height: 1.7;
+}
+.section-header,
+.buttons {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.buttons {
+  justify-content: flex-start;
+}
+button,
+textarea {
+  font: inherit;
+  color: var(--color-text-primary);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 6px;
+  padding: 10px 14px;
+}
+button {
+  cursor: pointer;
+}
+button:disabled {
+  opacity: 0.65;
+  cursor: wait;
+}
+.back-button {
+  align-self: flex-start;
+}
+form {
+  display: grid;
+  gap: 12px;
+  margin-top: 16px;
+}
+textarea {
+  width: 100%;
+  box-sizing: border-box;
+  resize: vertical;
+}
+.notes-text {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font: inherit;
+  line-height: 1.7;
+}
+.sample-notice {
+  color: var(--color-text-secondary);
+}
+:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+@media (max-width: 600px) {
+  section {
+    padding: 18px;
+  }
+  header h1 {
+    font-size: var(--text-2xl);
+  }
+}

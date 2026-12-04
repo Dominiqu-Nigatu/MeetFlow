@@ -1,0 +1,91 @@
+<div class="meetings-page">
+  <section class="page-header">
+    <div class="page-header-content">
+      <h1>Meetings</h1>
+
+      <p>Keep track of your conversations, summaries and action items.</p>
+    </div>
+
+    <button class="upload-button" type="button" (click)="onUploadMeeting()">
+      <span class="upload-icon">+</span>
+      New meeting
+    </button>
+  </section>
+
+  @if (workspace.storageError()) {
+    <p role="alert">{{ workspace.storageError() }}</p>
+  }
+  @if (workspace.loadError()) {
+    <p role="alert">{{ workspace.loadError() }}</p>
+  }
+  @if (!workspace.loaded()) {
+    <p role="status">Loading saved meetings…</p>
+  }
+  @if (uploadNotice()) {
+    <p class="upload-notice" role="status">{{ uploadNotice() }}</p>
+  }
+  <section class="meetings-content">
+    <div class="meetings-toolbar">
+      <div class="toolbar-heading">
+        <h2>All meetings</h2>
+        <span class="meeting-count">{{ filteredMeetings().length }}</span>
+      </div>
+    </div>
+
+    @if (filteredMeetings().length > 0) {
+      <div class="meetings-grid">
+        @for (meeting of filteredMeetings(); track meeting.id) {
+          <div class="meeting-entry">
+            @if (meeting.sample) {
+              <span class="sample-label">Sample meeting</span>
+            }
+            <app-meeting-card
+              [title]="meeting.title"
+              [date]="meeting.date"
+              [duration]="meeting.duration"
+              [summaryStatus]="meeting.summaryStatus"
+              [actionItemCount]="meeting.actionItemCount"
+              (selected)="onMeetingSelected(meeting.id)"
+            />
+          </div>
+        }
+      </div>
+    } @else {
+      <div class="empty-state">
+        <h3>No meetings found</h3>
+
+        <p>Try a different meeting title.</p>
+
+        <button type="button" class="reset-button" (click)="onSearch('')">Clear search</button>
+      </div>
+    }
+  </section>
+</div>
+
+<dialog
+  #uploadDialog
+  class="upload-dialog"
+  aria-label="Upload a meeting transcript"
+  (click)="onUploadBackdropClick($event)"
+  (close)="uploadOpen.set(false)"
+>
+  @if (uploadOpen()) {
+    <button
+      class="upload-dialog__close"
+      type="button"
+      aria-label="Close upload dialog"
+      autofocus
+      (click)="closeUpload()"
+    >
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path
+          d="m6 6 12 12M18 6 6 18"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linecap="round"
+        />
+      </svg>
+    </button>
+    <app-meeting-upload-panel (uploadSubmitted)="onTranscriptSubmitted($event)" />
+  }
+</dialog>

@@ -1,0 +1,127 @@
+:host {
+  display: block;
+}
+.action-items-page {
+  display: grid;
+  gap: 24px;
+}
+.page-header,
+.tasks-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+h1 {
+  margin: 8px 0;
+  font-size: var(--text-3xl);
+}
+h2 {
+  margin: 0;
+  font-size: var(--text-xl);
+}
+.overview-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+.overview-card,
+.tasks-card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xl);
+}
+.overview-card,
+.tasks-header,
+.toolbar,
+.task-card {
+  padding: 24px;
+}
+.overview-label {
+  color: var(--color-text-secondary);
+  font-size: var(--text-sm);
+}
+.overview-value {
+  margin-top: 16px;
+  font-size: 36px;
+  font-weight: var(--font-bold);
+}
+.toolbar,
+.task-card {
+  border-top: 1px solid var(--color-border);
+}
+.filter-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  align-items: center;
+}
+label {
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+}
+select,
+button {
+  font: inherit;
+  color: var(--color-text-primary);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 6px;
+  padding: 9px 12px;
+}
+button {
+  cursor: pointer;
+}
+a {
+  color: var(--color-primary);
+}
+.task-meta {
+  margin: 8px 16px 0;
+  font-size: var(--text-sm);
+}
+.empty-state {
+  padding: 40px 24px;
+  text-align: center;
+}
+:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+@media (max-width: 600px) {
+  .overview-grid {
+    grid-template-columns: 1fr;
+  }
+  .page-header {
+    flex-wrap: wrap;
+  }
+  .task-card,
+  .toolbar {
+    padding: 16px;
+  }
+}
+
+.meeting-picker {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 16px;
+
+  label {
+    font-weight: 600;
+  }
+
+  select {
+    width: 100%;
+    padding: 10px 12px;
+    font: inherit;
+    color: var(--color-text-primary);
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: 6px;
+  }
+}
+.meeting-picker__empty {
+  margin: 0;
+  padding: 0 16px 16px;
+}

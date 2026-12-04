@@ -1,0 +1,34 @@
+<div
+  class="main-layout"
+  [class.sidebar-collapsed]="sidebarCollapsed()"
+  [class.mobile-sidebar-open]="mobileSidebarOpen()"
+>
+  @if (mobileSidebarOpen()) {
+    <div class="sidebar-overlay" (click)="closeMobileSidebar()"></div>
+  }
+
+  <app-sidebar
+    [collapsed]="sidebarCollapsed()"
+    (navigationSelected)="onNavigationSelected($event)"
+    (closeRequested)="closeMobileSidebar()"
+  />
+
+  <div class="main-content">
+    <app-navbar
+      [pageTitle]="pageTitle()"
+      [userName]="auth.user()?.name ?? ''"
+      [showSearch]="pageTitle() !== 'Account'"
+      (profileClicked)="onNavigationSelected({ label: 'Account', path: '/account' }); openAccount()"
+      [searchQuery]="pageTitle() === 'Action Items' ? actionSearch.query() : meetingSearch.query()"
+      [searchPlaceholder]="pageTitle() === 'Action Items' ? 'Search actions' : 'Search meetings...'"
+      (searchSubmitted)="onMeetingSearch($event)"
+      (menuClicked)="onMenuClicked()"
+    />
+
+    <main class="page-content">
+      <div class="page-content-inner">
+        <router-outlet />
+      </div>
+    </main>
+  </div>
+</div>

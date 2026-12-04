@@ -1,0 +1,51 @@
+<section class="account" aria-labelledby="account-title">
+  <h1 id="account-title">Account</h1>
+  <h2>Delete account</h2>
+  @if (deletedAt()) {
+    <p role="status">Your account was deleted.</p>
+    <app-button
+      label="Return to sign in"
+      [disabled]="deleting()"
+      [loading]="deleting()"
+      (click)="returnToLogin()"
+    />
+  } @else {
+    <p>Deleting your account signs you out and you will no longer be able to log in.</p>
+    @if (!confirming()) {
+      <app-button label="Delete account" variant="outline" (click)="beginDeletion()" />
+    } @else {
+      <form
+        novalidate
+        (submit)="$event.preventDefault(); deleteAccount()"
+        aria-label="Confirm account deletion"
+      >
+        <app-input
+          id="delete-password"
+          label="Your password"
+          type="password"
+          [value]="password()"
+          [required]="true"
+          [disabled]="deleting()"
+          (valueChange)="password.set($event)"
+        />
+        <div class="account__actions">
+          <app-button
+            label="Confirm deletion"
+            type="submit"
+            [disabled]="deleting()"
+            [loading]="deleting()"
+          />
+          <app-button
+            label="Cancel"
+            variant="ghost"
+            [disabled]="deleting()"
+            (click)="cancelDeletion()"
+          />
+        </div>
+      </form>
+    }
+  }
+  @if (errorMessage()) {
+    <p role="alert">{{ errorMessage() }}</p>
+  }
+</section>

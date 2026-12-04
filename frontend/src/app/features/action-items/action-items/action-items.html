@@ -1,0 +1,117 @@
+<div class="action-items-page">
+  <section class="page-header">
+    <h1>Action items</h1>
+    <button type="button" (click)="addOpen.set(!addOpen())">Add action item</button>
+  </section>
+  @if (store.storageError()) {
+    <p role="alert">{{ store.storageError() }}</p>
+  }
+  @if (store.loadError()) {
+    <p role="alert">{{ store.loadError() }}</p>
+  }
+  <section class="overview-grid" aria-label="Task totals">
+    <article class="overview-card">
+      <span class="overview-label">Total tasks</span>
+      <div class="overview-value">{{ totalCount() }}</div>
+    </article>
+    <article class="overview-card">
+      <span class="overview-label">Outstanding</span>
+      <div class="overview-value">{{ openCount() }}</div>
+    </article>
+    <article class="overview-card">
+      <span class="overview-label">Completed</span>
+      <div class="overview-value">{{ completedCount() }}</div>
+    </article>
+  </section>
+  @if (addOpen() && !meetingId) {
+    <app-modal title="Add action item" (closed)="closeAdd()">
+      <div class="meeting-picker">
+        <label for="new-action-meeting">Meeting</label
+        ><select id="new-action-meeting" [(ngModel)]="meetingId">
+          <option value="">Choose meeting</option>
+          @for (meeting of store.meetings(); track meeting.id) {
+            <option [value]="meeting.id">{{ meeting.title }}</option>
+          }
+        </select>
+      </div>
+      @if (!store.meetings().length) {
+        <p class="meeting-picker__empty">Create a meeting first, then add action items to it.</p>
+      }
+    </app-modal>
+  }
+  @if (addOpen() && meetingId) {
+    <app-action-item-row
+      id="new-action"
+      description=""
+      [meetingId]="meetingId"
+      [creating]="true"
+      (saved)="closeAdd()"
+      (cancelled)="closeAdd()"
+    />
+  }
+  <section class="tasks-card">
+    <div class="tasks-header"><h2>All tasks</h2></div>
+    <div class="toolbar">
+      <div class="filter-group">
+        <label
+          >Status
+          <select
+            aria-label="Filter by status"
+            [ngModel]="statusFilter()"
+            (ngModelChange)="statusFilter.set($event)"
+          >
+            <option value="all">All statuses</option>
+            <option value="todo">To do</option>
+            <option value="in progress">In progress</option>
+            <option value="done">Done</option>
+            <option value="overdue">Overdue</option>
+          </select></label
+        >
+        <label
+          >Owner
+          <select
+            aria-label="Filter by owner"
+            [ngModel]="ownerFilter()"
+            (ngModelChange)="ownerFilter.set($event)"
+          >
+            <option value="all">All owners</option>
+            <option value="unassigned">Unassigned</option>
+            @for (owner of owners(); track owner) {
+              <option [value]="owner">{{ owner }}</option>
+            }
+          </select></label
+        >
+        <button type="button" (click)="clearSearch()">Reset filters</button>
+      </div>
+    </div>
+    <div class="task-list">
+      @for (item of filteredItems(); track item.id) {
+        <article class="task-card">
+          <div class="task-main">
+            <app-action-item-row
+              [id]="item.id"
+              [description]="item.description"
+              [owner]="item.owner"
+              [dueDate]="item.dueDate"
+              [status]="item.status"
+              [meetingId]="item.meetingId"
+              [completed]="item.completed"
+              (completedChange)="store.completeAction(item.meetingId, item.id, $event)"
+            />
+            <div class="task-meta">
+              <a [routerLink]="['/meetings', item.meetingId]"
+                >{{ item.meetingTitle
+                }}{{ store.meeting(item.meetingId)?.sample ? ' (Sample)' : '' }}</a
+              >
+            </div>
+          </div>
+        </article>
+      } @empty {
+        <div class="empty-state">
+          <h3>No matching action items</h3>
+          <p>Add an action item or reset your filters.</p>
+        </div>
+      }
+    </div>
+  </section>
+</div>

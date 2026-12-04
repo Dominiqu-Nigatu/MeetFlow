@@ -1,0 +1,19 @@
+<section class="dashboard-stats" aria-label="Dashboard statistics">
+  @for (stat of stats(); track stat.label) {
+    <article class="stat-card">
+      <div class="stat-card__top">
+        <span class="stat-card__label">{{ stat.label }}</span>
+      </div>
+
+      <div class="stat-card__value">
+        {{ stat.value }}
+      </div>
+
+      <div class="stat-card__description">
+        {{ stat.description }}
+      </div>
+    </article>
+  } @empty {
+    <p class="dashboard-stats__empty">No statistics available yet.</p>
+  }
+</section>

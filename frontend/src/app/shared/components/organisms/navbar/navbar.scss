@@ -1,0 +1,129 @@
+:host {
+  display: block;
+}
+
+.navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-6);
+  min-height: 76px;
+  padding: var(--spacing-4) var(--spacing-8);
+  background: var(--color-surface);
+  border-bottom: 1px solid var(--color-border);
+
+  &__left,
+  &__right {
+    display: flex;
+    align-items: center;
+  }
+
+  &__left {
+    gap: var(--spacing-4);
+    min-width: 0;
+    flex-shrink: 0;
+  }
+
+  &__right {
+    gap: var(--spacing-5);
+    min-width: 0;
+  }
+
+  &__title {
+    margin: 0;
+    color: var(--color-text-primary);
+    font-size: var(--text-xl);
+    font-weight: var(--font-semibold);
+    white-space: nowrap;
+  }
+
+  &__menu-button {
+    display: none;
+    padding: var(--spacing-2);
+    border: none;
+    border-radius: var(--radius-md);
+    background: transparent;
+    color: var(--color-text-primary);
+    font-size: var(--text-xl);
+    cursor: pointer;
+
+    &:hover {
+      background: var(--color-surface-muted);
+    }
+  }
+
+  &__search {
+    width: 280px;
+  }
+
+  &__profile {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-3);
+    padding: var(--spacing-1);
+    border: none;
+    background: transparent;
+    text-align: left;
+    cursor: pointer;
+  }
+
+  &__user-details {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  &__user-name {
+    color: var(--color-text-primary);
+    font-size: var(--text-sm);
+    font-weight: var(--font-semibold);
+    white-space: nowrap;
+  }
+}
+
+@media (max-width: 1000px) {
+  .navbar {
+    gap: var(--spacing-4);
+    padding-inline: var(--spacing-5);
+
+    &__search {
+      display: block;
+      width: clamp(140px, 25vw, 280px);
+    }
+
+    &__right {
+      gap: var(--spacing-4);
+    }
+  }
+}
+
+@media (max-width: 900px) {
+  .navbar {
+    &__menu-button {
+      display: block;
+    }
+  }
+}
+
+@media (max-width: 600px) {
+  .navbar {
+    flex-wrap: wrap;
+    gap: var(--spacing-3);
+    padding-inline: var(--spacing-4);
+
+    &__right {
+      flex: 1 1 100%;
+      gap: var(--spacing-3);
+    }
+
+    &__search {
+      display: block;
+      flex: 1;
+      width: auto;
+    }
+
+    &__user-details {
+      display: none;
+    }
+  }
+}
