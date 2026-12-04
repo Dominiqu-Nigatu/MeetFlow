@@ -17,14 +17,11 @@ Backend details, endpoints and design decisions: [backend/README.md](backend/REA
 Open [the Scalar API reference](http://localhost:5080/scalar/v1) while the backend is running. It provides Swagger-style request testing with Bearer authentication, examples, file upload controls and response schemas. Follow [the reviewer testing guide](backend/API_TESTING.md) to exercise accounts, ownership checks, transcripts, AI retries and action tracking. The OpenAPI description is available at `/openapi/v1.json`.
 
 
-## Stretch goals chosen
-Source linking (each AI action keeps its transcript quote), automated tests, Scalar API docs.
-
 ## How I used AI
-In the product: OpenRouter produces the summary/decisions/actions; its output is treated as untrusted and validated (owners and dates must be grounded in the transcript). In development: an AI assistant helped write the backend and wire the frontend; fill in your own account of this before submitting.
+I used it in both frontend and backend, more for the frontend than the backend even though I am more frontend leaning. And also with the documentation. With backend I used it more on the whole incorporation of AI into the system as this is my first exposure to do so.
 
 ## With another week
-Streaming AI results, EF migrations, Docker compose, separate prompts per task (summary vs actions), a reminders job.
+With another week I would use that time to really get the setup of the project to industry level, as in I would incorporate CI/CD and loads more testing and different checks, such as linter etc. On top of that I would really polish up the frontend, right now as is, it is very very basic. Along with that, also those nice extra features mentioned in the brief, like adding an option to see the source of an AI generated task/decision and such.
 
 ## Tech stack used
 - Frontend: Angular 21 with TypeScript, HTML and SCSS.
