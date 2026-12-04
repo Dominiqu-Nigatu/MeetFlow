@@ -1,0 +1,28 @@
+backend/ApiDocumentation.cs
+  h_04318c1d16cd5e 1-47,49-127,129-146
+  s_b8c5c158250565::t_a41d569dea2ca1 128
+  s_b8c5c158250565::t_fc856603e226e7 48
+frontend/src/app/core/services/workspace-store.ts
+  s_b8c5c158250565::t_fc856603e226e7 309
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "c4f05a301d9d2f6fb315fd740382eadc6d5d9fb8",
+  "prompts": {},
+  "humans": {
+    "h_04318c1d16cd5e": {
+      "author": "Dominiqu <ndominiqu@gmail.com>"
+    }
+  },
+  "sessions": {
+    "s_b8c5c158250565": {
+      "agent_id": {
+        "tool": "github-copilot-cli",
+        "id": "38dcd6c9-2bc0-424e-8481-92a92fa00e0f",
+        "model": "unknown"
+      },
+      "human_author": "Dominiqu <ndominiqu@gmail.com>"
+    }
+  }
+}
