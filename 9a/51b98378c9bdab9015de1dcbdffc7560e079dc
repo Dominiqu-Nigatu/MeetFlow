@@ -1,0 +1,14 @@
+README.md
+  h_04318c1d16cd5e 21,24
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "9a51b98378c9bdab9015de1dcbdffc7560e079dc",
+  "prompts": {},
+  "humans": {
+    "h_04318c1d16cd5e": {
+      "author": "Dominiqu <ndominiqu@gmail.com>"
+    }
+  }
+}
